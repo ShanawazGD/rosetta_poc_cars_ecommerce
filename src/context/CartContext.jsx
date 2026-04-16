@@ -18,6 +18,8 @@ export function CartProvider({ children }) {
     setCartItems((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const clearCart = () => setCartItems([]);
+
   const toggleWishlist = (car) => {
     setWishlist((prev) => {
       const exists = prev.find((item) => item.id === car.id);
@@ -36,6 +38,7 @@ export function CartProvider({ children }) {
       wishlist,
       addToCart,
       removeFromCart,
+      clearCart,
       toggleWishlist,
       isInWishlist,
       isInCart,
