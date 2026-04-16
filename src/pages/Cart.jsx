@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Trash2, ShoppingBag, ArrowLeft, CreditCard, Shield, Truck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 export default function Cart() {
   const { cartItems, removeFromCart, cartTotal } = useCart();
+  const navigate = useNavigate();
 
   const formatPrice = (price) =>
     new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(price);
@@ -116,7 +117,10 @@ export default function Cart() {
                   <span className="text-white font-black text-xl">{formatPrice(total)}</span>
                 </div>
               </div>
-              <button className="w-full flex items-center justify-center gap-2 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all hover:shadow-lg hover:shadow-blue-500/30 mb-4">
+              <button
+                onClick={() => navigate('/payment')}
+                className="w-full flex items-center justify-center gap-2 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all hover:shadow-lg hover:shadow-blue-500/30 mb-4"
+              >
                 <CreditCard className="w-5 h-5" />
                 Proceed to Checkout
               </button>

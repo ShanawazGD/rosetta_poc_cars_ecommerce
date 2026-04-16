@@ -6,6 +6,7 @@ import CarListing from './pages/CarListing';
 import CarDetail from './pages/CarDetail';
 import Cart from './pages/Cart';
 import Wishlist from './pages/Wishlist';
+import Payment from './pages/Payment';
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
             <Route path="/cars" element={<CarListing />} />
             <Route path="/cars/:id" element={<CarDetail />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/payment" element={<Payment />} />
             <Route path="/wishlist" element={<Wishlist />} />
           </Routes>
         </div>

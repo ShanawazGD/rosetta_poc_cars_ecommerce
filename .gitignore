@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Rosetta — temporary and local-only files
+agents/TEMP/
+refsrc/
